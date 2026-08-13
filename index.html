@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nextry Store — выкуп из Китая</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet" />
+  <!-- Font Awesome 6 (бесплатная) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    body { 
+      font-family: 'Inter', sans-serif; 
+      background: #0a0e14; 
+    }
+    
+    .bg-card { background: #121a24; }
+    .border-card { border-color: #25303e; }
+    .text-muted { color: #b0c4db; }
+    .text-gold { color: #f7b731; }
+    .hover-gold:hover { color: #f7b731; }
+    .btn-gold { background: #f7b731; color: #0a0e14; }
+    .btn-gold:hover { background: #e6a020; }
+    .border-gold { border-color: #f7b731; }
+    
+    .gradient-text {
+      background: linear-gradient(135deg, #f7b731, #e67e22);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    /* Стиль для иконок: без заливки, тонкая обводка + свечение */
+    .icon-outline {
+      color: transparent !important;
+      -webkit-text-stroke: 1.5px #f7b731;
+      text-shadow: 0 0 12px rgba(247, 183, 49, 0.7);
+      font-size: 2.5rem;
+      line-height: 1;
+    }
+    
+    /* Увеличенные иконки для карточек категорий */
+    .icon-cat {
+      font-size: 3rem;
+      -webkit-text-stroke: 1.5px #f7b731;
+      text-shadow: 0 0 15px rgba(247, 183, 49, 0.5);
+      color: transparent !important;
+    }
+    
+    /* Убираем заливку у карточек категорий */
+    .category-card {
+      background: transparent;
+      border: 1px solid #25303e;
+      transition: all 0.3s ease;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .category-card:hover {
+      border-color: #f7b731;
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(247, 183, 49, 0.2);
+    }
+    
+    /* Подсветка карточек преимуществ при наведении */
+    .advantage-card {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      transition: all 0.3s ease;
+    }
+    
+    .advantage-card:hover {
+      background: #1e2a38;
+      border-color: #f7b731;
+      box-shadow: 0 5px 20px rgba(247, 183, 49, 0.3);
+    }
+    
+    /* Кнопки с градиентной заливкой */
+    .btn-gradient {
+      background: linear-gradient(135deg, #f7b731, #e67e22);
+      color: white;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-gradient:hover {
+      background: linear-gradient(135deg, #e6a020, #d35400);
+      box-shadow: 0 5px 20px rgba(247, 183, 49, 0.4);
+      transform: scale(1.05);
+    }
+    
+    /* Огромная градиентная надпись */
+    .hero-title {
+      font-size: clamp(2.5rem, 6vw, 6rem);
+      font-weight: 900;
+      line-height: 1.1;
+      background: linear-gradient(135deg, #f7b731 0%, #e67e22 25%, #f39c12 50%, #d35400 75%, #f7b731 100%);
+      background-size: 200% 200%;
+      animation: gradientShift 3s ease infinite;
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.02em;
+    }
+    
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    /* Горизонтальная прокрутка для отзывов */
+    .reviews-scroll {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      gap: 1rem;
+      padding: 1rem 0.25rem;
+      scrollbar-width: thin;
+      scrollbar-color: #f7b731 #1a2330;
+    }
+    
+    .reviews-scroll::-webkit-scrollbar {
+      height: 6px;
+    }
+    
+    .reviews-scroll::-webkit-scrollbar-track {
+      background: #1a2330;
+      border-radius: 10px;
+    }
+    
+    .reviews-scroll::-webkit-scrollbar-thumb {
+      background: #f7b731;
+      border-radius: 10px;
+    }
+    
+    .review-card {
+      scroll-snap-align: start;
+      width: calc(100% - 2rem);
+      min-width: 280px;
+      max-width: 350px;
+      flex-shrink: 0;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    
+    @media (min-width: 640px) {
+      .review-card {
+        width: 350px;
+      }
+    }
+    
+    .review-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 15px 35px rgba(247, 183, 49, 0.3);
+      border-color: #f7b731;
+    }
+    
+    .review-card:active {
+      transform: scale(1.1);
+    }
+    
+    /* Индикатор прокрутки */
+    .scroll-hint {
+      animation: scrollPulse 2s ease infinite;
+    }
+    
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.7; }
+      50% { opacity: 1; }
+    }
+    
+    /* Компенсация для якорей */
+    .anchor-offset {
+      scroll-margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
+    <div class="bg-card rounded-[24px] sm:rounded-[32px] lg:rounded-[40px] p-4 sm:p-6 md:p-10 lg:p-14 border border-card shadow-2xl">
+
+      <!-- ШАПКА -->
+      <header class="flex flex-col sm:flex-row justify-between items-center gap-3 sm:gap-4 pb-4 sm:pb-6 border-b border-card">
+        <div class="text-xl sm:text-2xl md:text-3xl font-extrabold text-white tracking-wide">
+          NEXTREY <span class="font-light text-[#6a7f94]">STORE</span>
+        </div>
+        <nav class="flex flex-wrap justify-center gap-2 sm:gap-4 text-xs sm:text-sm md:text-base font-medium text-muted">
+          <a href="#about" class="hover:text-gold transition px-2 py-1">О нас</a>
+          <a href="#catalog" class="hover:text-gold transition px-2 py-1">Каталог</a>
+          <a href="#reviews" class="hover:text-gold transition px-2 py-1">Отзывы</a>
+          <a href="#contacts" class="hover:text-gold transition px-2 py-1">Контакты</a>
+        </nav>
+      </header>
+
+      <!-- Блок с маркетплейсами -->
+      <div class="mt-4 sm:mt-6 mb-3 sm:mb-4 bg-[#1a2330] rounded-xl sm:rounded-2xl p-3 sm:p-4 border border-card flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-sm sm:text-lg">
+        <span class="font-bold text-[#01B6B2] text-base sm:text-xl">POIZON</span>
+        <span class="text-muted text-xl sm:text-2xl">•</span>
+        <span class="font-bold text-[#e63946] text-base sm:text-xl">PINDUODUO</span>
+        <span class="text-muted text-xl sm:text-2xl">•</span>
+        <span class="font-semibold text-[#ff6a00] text-base sm:text-xl">Taobao</span>
+        <span class="text-muted text-xl sm:text-2xl">•</span>
+        <span class="font-semibold text-[#ff4400] text-base sm:text-xl">1688</span>
+      </div>
+
+      <!-- ГЕРОЙ С ОГРОМНОЙ НАДПИСЬЮ -->
+      <div class="py-8 sm:py-12 md:py-16 text-center">
+        <h1 class="hero-title mb-3 sm:mb-4">
+          NEXTREY STORE
+        </h1>
+        <p class="text-xl sm:text-2xl md:text-3xl text-white font-bold mt-3 sm:mt-4">
+          Выкуп из Китая <span class="text-gold">по самой низкой цене</span>
+        </p>
+        <p class="text-muted text-base sm:text-lg mt-3 sm:mt-4 max-w-2xl mx-auto px-2">
+          Прямые поставки с Poizon, Pinduoduo, Taobao, 1688. Проверка качества, консолидация, доставка в Беларусь за 5–7 дней.
+        </p>
+        <div class="mt-6 sm:mt-8 inline-block bg-[#1e2a38] border border-gold rounded-full px-6 sm:px-8 py-3 sm:py-4 text-lg sm:text-xl font-bold text-white">
+          от 89 ¥ <span class="font-normal text-muted text-sm sm:text-base">за 1 кг</span>
+        </div>
+      </div>
+
+      <!-- ССЫЛКА НА ТЕЛЕГРАМ -->
+      <div class="mt-3 sm:mt-4 mb-6 sm:mb-8 bg-[#1a2330] rounded-xl sm:rounded-2xl p-3 sm:p-4 md:p-5 border border-card flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4" id="contacts">
+        <div class="flex items-center gap-2 sm:gap-3">
+          <i class="fa-solid fa-paper-plane icon-outline !text-2xl sm:!text-3xl md:!text-4xl"></i>
+          <div>
+            <div class="font-bold text-white text-base sm:text-lg">Весь ассортимент в Telegram</div>
+            <div class="text-xs sm:text-sm text-muted">Более 400 товаров, ежедневные обновления</div>
+          </div>
+        </div>
+        <a href="https://t.me/nextrystore" target="_blank" rel="noopener noreferrer" class="btn-gradient font-bold px-4 sm:px-6 py-2 sm:py-3 rounded-full text-sm sm:text-base shadow-gold transition w-full sm:w-auto text-center">
+          Перейти в канал →
+        </a>
+      </div>
+
+      <!-- О НАС + ПРЕИМУЩЕСТВА -->
+      <section class="mt-12 sm:mt-16 anchor-offset" id="about">
+        <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white border-l-4 border-gold pl-3 sm:pl-4">О Nextry Store</h2>
+        <p class="text-muted text-base sm:text-lg mt-3 sm:mt-4 max-w-3xl">Мы помогаем заказывать товары из Китая без посредников. Работаем с проверенными поставщиками, делаем фотоотчёты на складе, консолидируем заказы и отправляем напрямую в Минск. Никаких скрытых комиссий — только реальная цена товара + доставка.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-5 mt-6 sm:mt-8">
+          <div class="advantage-card bg-[#1a2330] rounded-xl sm:rounded-2xl p-4 sm:p-6 border border-card text-center">
+            <i class="fa-solid fa-box icon-outline !text-2xl sm:!text-3xl md:!text-4xl"></i>
+            <h3 class="text-lg sm:text-xl font-bold text-white mt-2">Консолидация</h3>
+            <p class="text-muted text-xs sm:text-sm mt-1">Собираем заказы с разных площадок в одну посылку</p>
+          </div>
+          <div class="advantage-card bg-[#1a2330] rounded-xl sm:rounded-2xl p-4 sm:p-6 border border-card text-center">
+            <i class="fa-solid fa-magnifying-glass icon-outline !text-2xl sm:!text-3xl md:!text-4xl"></i>
+            <h3 class="text-lg sm:text-xl font-bold text-white mt-2">Проверка</h3>
+            <p class="text-muted text-xs sm:text-sm mt-1">Фото и видео товара перед отправкой</p>
+          </div>
+          <div class="advantage-card bg-[#1a2330] rounded-xl sm:rounded-2xl p-4 sm:p-6 border border-card text-center">
+            <i class="fa-solid fa-truck icon-outline !text-2xl sm:!text-3xl md:!text-4xl"></i>
+            <h3 class="text-lg sm:text-xl font-bold text-white mt-2">Доставка 5–7 дней</h3>
+            <p class="text-muted text-xs sm:text-sm mt-1">Авиаперевозка с трек-номером</p>
+          </div>
+          <div class="advantage-card bg-[#1a2330] rounded-xl sm:rounded-2xl p-4 sm:p-6 border border-card text-center">
+            <i class="fa-solid fa-coins icon-outline !text-2xl sm:!text-3xl md:!text-4xl"></i>
+            <h3 class="text-lg sm:text-xl font-bold text-white mt-2">Низкие цены</h3>
+            <p class="text-muted text-xs sm:text-sm mt-1">Скидки до 95% на Pinduoduo</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- КАТАЛОГ - УЛУЧШЕННЫЕ КАРТОЧКИ -->
+      <section class="mt-12 sm:mt-16 anchor-offset" id="catalog">
+        <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white border-l-4 border-gold pl-3 sm:pl-4">Популярные категории</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 lg:gap-6 mt-6 sm:mt-8">
+          <!-- Кроссовки -->
+          <div class="category-card rounded-xl sm:rounded-2xl p-5 sm:p-8 text-center relative overflow-hidden">
+            <div class="absolute top-0 right-0 bg-gold/10 text-gold text-xs font-bold px-2 sm:px-3 py-1 rounded-bl-lg">Хит</div>
+            <i class="fa-solid fa-shoe-prints icon-cat mx-auto block"></i>
+            <h3 class="text-xl sm:text-2xl font-bold text-white mt-3 sm:mt-4">Кроссовки</h3>
+            <p class="text-muted text-sm sm:text-base mt-2">Оригинальные бренды, новые коллекции</p>
+            <div class="mt-3 sm:mt-4">
+              <span class="text-2xl sm:text-3xl font-black text-gold">150 ¥</span>
+              <span class="text-muted text-xs sm:text-sm ml-2">от</span>
+            </div>
+            <a href="https://t.me/nextrystore" class="btn-gradient mt-3 sm:mt-4 inline-block px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-bold">
+              Смотреть →
+            </a>
+          </div>
+
+          <!-- Одежда -->
+          <div class="category-card rounded-xl sm:rounded-2xl p-5 sm:p-8 text-center relative overflow-hidden">
+            <div class="absolute top-0 right-0 bg-gold/10 text-gold text-xs font-bold px-2 sm:px-3 py-1 rounded-bl-lg">Новинки</div>
+            <i class="fa-solid fa-shirt icon-cat mx-auto block"></i>
+            <h3 class="text-xl sm:text-2xl font-bold text-white mt-3 sm:mt-4">Одежда</h3>
+            <p class="text-muted text-sm sm:text-base mt-2">Брендовая одежда, худи, футболки</p>
+            <div class="mt-3 sm:mt-4">
+              <span class="text-2xl sm:text-3xl font-black text-gold">80 ¥</span>
+              <span class="text-muted text-xs sm:text-sm ml-2">от</span>
+            </div>
+            <a href="https://t.me/nextrystore" class="btn-gradient mt-3 sm:mt-4 inline-block px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-bold">
+              Смотреть →
+            </a>
+          </div>
+
+          <!-- Гаджеты -->
+          <div class="category-card rounded-xl sm:rounded-2xl p-5 sm:p-8 text-center relative overflow-hidden">
+            <div class="absolute top-0 right-0 bg-gold/10 text-gold text-xs font-bold px-2 sm:px-3 py-1 rounded-bl-lg">Популярно</div>
+            <i class="fa-solid fa-mobile-screen icon-cat mx-auto block"></i>
+            <h3 class="text-xl sm:text-2xl font-bold text-white mt-3 sm:mt-4">Гаджеты</h3>
+            <p class="text-muted text-sm sm:text-base mt-2">Смартфоны, наушники, аксессуары</p>
+            <div class="mt-3 sm:mt-4">
+              <span class="text-2xl sm:text-3xl font-black text-gold">200 ¥</span>
+              <span class="text-muted text-xs sm:text-sm ml-2">от</span>
+            </div>
+            <a href="https://t.me/nextrystore" class="btn-gradient mt-3 sm:mt-4 inline-block px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-bold">
+              Смотреть →
+            </a>
+          </div>
+
+          <!-- Сумки -->
+          <div class="category-card rounded-xl sm:rounded-2xl p-5 sm:p-8 text-center relative overflow-hidden">
+            <div class="absolute top-0 right-0 bg-gold/10 text-gold text-xs font-bold px-2 sm:px-3 py-1 rounded-bl-lg">Лучшее</div>
+            <i class="fa-solid fa-bag-shopping icon-cat mx-auto block"></i>
+            <h3 class="text-xl sm:text-2xl font-bold text-white mt-3 sm:mt-4">Сумки</h3>
+            <p class="text-muted text-sm sm:text-base mt-2">Люксовые бренды, рюкзаки, клатчи</p>
+            <div class="mt-3 sm:mt-4">
+              <span class="text-2xl sm:text-3xl font-black text-gold">120 ¥</span>
+              <span class="text-muted text-xs sm:text-sm ml-2">от</span>
+            </div>
+            <a href="https://t.me/nextrystore" class="btn-gradient mt-3 sm:mt-4 inline-block px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-bold">
+              Смотреть →
+            </a>
+          </div>
+
+          <!-- Часы -->
+          <div class="category-card rounded-xl sm:rounded-2xl p-5 sm:p-8 text-center relative overflow-hidden">
+            <div class="absolute top-0 right-0 bg-gold/10 text-gold text-xs font-bold px-2 sm:px-3 py-1 rounded-bl-lg">Эксклюзив</div>
+            <i class="fa-solid fa-clock icon-cat mx-auto block"></i>
+            <h3 class="text-xl sm:text-2xl font-bold text-white mt-3 sm:mt-4">Часы</h3>
+            <p class="text-muted text-sm sm:text-base mt-2">Швейцарские, японские, смарт-часы</p>
+            <div class="mt-3 sm:mt-4">
+              <span class="text-2xl sm:text-3xl font-black text-gold">90 ¥</span>
+              <span class="text-muted text-xs sm:text-sm ml-2">от</span>
+            </div>
+            <a href="https://t.me/nextrystore" class="btn-gradient mt-3 sm:mt-4 inline-block px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-bold">
+              Смотреть →
+            </a>
+          </div>
+
+          <!-- Игрушки -->
+          <div class="category-card rounded-xl sm:rounded-2xl p-5 sm:p-8 text-center relative overflow-hidden">
+            <div class="absolute top-0 right-0 bg-gold/10 text-gold text-xs font-bold px-2 sm:px-3 py-1 rounded-bl-lg">Для детей</div>
+            <i class="fa-solid fa-puzzle-piece icon-cat mx-auto block"></i>
+            <h3 class="text-xl sm:text-2xl font-bold text-white mt-3 sm:mt-4">Игрушки</h3>
+            <p class="text-muted text-sm sm:text-base mt-2">LEGO, коллекционные фигурки, мягкие</p>
+            <div class="mt-3 sm:mt-4">
+              <span class="text-2xl sm:text-3xl font-black text-gold">60 ¥</span>
+              <span class="text-muted text-xs sm:text-sm ml-2">от</span>
+            </div>
+            <a href="https://t.me/nextrystore" class="btn-gradient mt-3 sm:mt-4 inline-block px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-bold">
+              Смотреть →
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ОТЗЫВЫ С ГОРИЗОНТАЛЬНОЙ ПРОКРУТКОЙ -->
+      <section class="mt-12 sm:mt-16 anchor-offset" id="reviews">
+        <div class="flex items-center justify-between mb-3 sm:mb-4">
+          <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white border-l-4 border-gold pl-3 sm:pl-4">Отзывы клиентов</h2>
+          <span class="text-muted text-xs sm:text-sm scroll-hint">
+            <i class="fa-solid fa-arrow-right mr-1 sm:mr-2"></i>Листайте
+          </span>
+        </div>
+        
+        <div class="reviews-scroll">
+          <!-- Отзыв 1 -->
+          <div class="review-card bg-[#1a2330] rounded-xl sm:rounded-2xl p-4 sm:p-6 border border-card">
+            <div class="flex text-gold text-base sm:text-lg">★★★★★</div>
+            <p class="text-white italic mt-2 text-sm sm:text-base">«Заказал кроссовки — приехали за 6 дней, оригинал, цена на 40% ниже, чем в магазинах. Сделали фото на складе, всё проверили. Рекомендую!»</p>
+            <div class="flex items-center gap-2 sm:gap-3 mt-3 sm:mt-4">
+              <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#2a3440] flex items-center justify-center text-white font-bold text-sm sm:text-base">А</div>
+              <div><div class="font-semibold text-white text-sm sm:text-base">Антон</div><div class="text-xs text-muted">Минск</div></div>
+            </div>
+          </div>
+          
+          <!-- Отзыв 2 -->
+          <div class="review-card bg-[#1a2330] rounded-xl sm:rounded-2xl p-4 sm:p-6 border border-card">
+            <div class="flex text-gold text-base sm:text-lg">★★★★★</div>
+            <p class="text-white italic mt-2 text-sm sm:text-base">«Очень удобно, что можно заказать через Telegram. Быстро отвечают, помогли с возвратом бракованного товара. Деньги вернули без проблем.»</p>
+            <div class="flex items-center gap-2 sm:gap-3 mt-3 sm:mt-4">
+              <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#2a3440] flex items-center justify-center text-white font-bold text-sm sm:text-base">Е</div>
+              <div><div class="font-semibold text-white text-sm sm:text-base">Екатерина</div><div class="text-xs text-muted">Гродно</div></div>
+            </div>
+          </div>
+          
+          <!-- Отзыв 3 -->
+          <div class="review-card bg-[#1a2330] rounded-xl sm:rounded-2xl p-4 sm:p-6 border border-card">
+            <div class="flex text-gold text-base sm:text-lg">★★★★★</div>
+            <p class="text-white italic mt-2 text-sm sm:text-base">«Заказывал сумку и несколько футболок. Всё приехало в идеальном состоянии. Отдельное спасибо за консолидацию — сэкономил на доставке.»</p>
+            <div class="flex items-center gap-2 sm:gap-3 mt-3 sm:mt-4">
+              <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#2a3440] flex items-center justify-center text-white font-bold text-sm sm:text-base">М</div>
+              <div><div class="font-semibold text-white text-sm sm:text-base">Максим</div><div class="text-xs text-muted">Витебск</div></div>
+            </div>
+          </div>
+          
+          <!-- Отзыв 4 -->
+          <div class="review-card bg-[#1a2330] rounded-xl sm:rounded-2xl p-4 sm:p-6 border border-card">
+            <div class="flex text-gold text-base sm:text-lg">★★★★★</div>
+            <p class="text-white italic mt-2 text-sm sm:text-base">«Первый раз заказывал из Китая, очень переживал. Но всё прошло отлично! Товар пришёл за 5 дней, упакован идеально.»</p>
+            <div class="flex items-center gap-2 sm:gap-3 mt-3 sm:mt-4">
+              <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#2a3440] flex items-center justify-center text-white font-bold text-sm sm:text-base">Д</div>
+              <div><div class="font-semibold text-white text-sm sm:text-base">Дмитрий</div><div class="text-xs text-muted">Брест</div></div>
+            </div>
+          </div>
+          
+          <!-- Отзыв 5 -->
+          <div class="review-card bg-[#1a2330] rounded-xl sm:rounded-2xl p-4 sm:p-6 border border-card">
+            <div class="flex text-gold text-base sm:text-lg">★★★★★</div>
+            <p class="text-white italic mt-2 text-sm sm:text-base">«Заказывала часы мужу на день рождения. Пришли за неделю, оригинал, с коробкой и документами. Муж в восторге!»</p>
+            <div class="flex items-center gap-2 sm:gap-3 mt-3 sm:mt-4">
+              <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#2a3440] flex items-center justify-center text-white font-bold text-sm sm:text-base">О</div>
+              <div><div class="font-semibold text-white text-sm sm:text-base">Ольга</div><div class="text-xs text-muted">Гомель</div></div>
+            </div>
+          </div>
+          
+          <!-- Отзыв 6 -->
+          <div class="review-card bg-[#1a2330] rounded-xl sm:rounded-2xl p-4 sm:p-6 border border-card">
+            <div class="flex text-gold text-base sm:text-lg">★★★★★</div>
+            <p class="text-white italic mt-2 text-sm sm:text-base">«Регулярно заказываю через Nextry. Цены реально ниже, чем у других. Сервис на высоте, всегда на связи.»</p>
+            <div class="flex items-center gap-2 sm:gap-3 mt-3 sm:mt-4">
+              <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#2a3440] flex items-center justify-center text-white font-bold text-sm sm:text-base">И</div>
+              <div><div class="font-semibold text-white text-sm sm:text-base">Игорь</div><div class="text-xs text-muted">Могилёв</div></div>
+            </div>
+          </div>
+
+          <!-- Отзыв 7 -->
+          <div class="review-card bg-[#1a2330] rounded-xl sm:rounded-2xl p-4 sm:p-6 border border-card">
+            <div class="flex text-gold text-base sm:text-lg">★★★★★</div>
+            <p class="text-white italic mt-2 text-sm sm:text-base">«Лучший сервис по выкупу из Китая! Заказываю уже полгода, ни разу не подвели. Всегда на связи, отвечают мгновенно.»</p>
+            <div class="flex items-center gap-2 sm:gap-3 mt-3 sm:mt-4">
+              <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#2a3440] flex items-center justify-center text-white font-bold text-sm sm:text-base">Н</div>
+              <div><div class="font-semibold text-white text-sm sm:text-base">Наталья</div><div class="text-xs text-muted">Минск</div></div>
+            </div>
+          </div>
+
+          <!-- Отзыв 8 -->
+          <div class="review-card bg-[#1a2330] rounded-xl sm:rounded-2xl p-4 sm:p-6 border border-card">
+            <div class="flex text-gold text-base sm:text-lg">★★★★★</div>
+            <p class="text-white italic mt-2 text-sm sm:text-base">«Заказывал электронику, переживал за сохранность. Всё пришло целым, отлично упаковано. Цена на 30% ниже рыночной!»</p>
+            <div class="flex items-center gap-2 sm:gap-3 mt-3 sm:mt-4">
+              <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#2a3440] flex items-center justify-center text-white font-bold text-sm sm:text-base">С</div>
+              <div><div class="font-semibold text-white text-sm sm:text-base">Сергей</div><div class="text-xs text-muted">Бобруйск</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ПОДВАЛ -->
+      <footer class="mt-12 sm:mt-16 pt-4 sm:pt-6 border-t border-card flex flex-col sm:flex-row justify-between items-center gap-3 sm:gap-4 text-xs sm:text-sm text-muted">
+        <div>© 2026 Nextry Store — выкуп из Китая</div>
+        <div class="flex items-center gap-3 sm:gap-6">
+          <a href="https://t.me/nextrystore" target="_blank" rel="noopener noreferrer" class="hover:text-gold transition flex items-center gap-1">
+            <i class="fa-brands fa-telegram"></i> Telegram
+          </a>
+          <a href="https://www.instagram.com/nextrystore" target="_blank" rel="noopener noreferrer" class="hover:text-gold transition flex items-center gap-1">
+            <i class="fa-brands fa-instagram"></i> Instagram
+          </a>
+          <a href="https://www.tiktok.com/@nextrystore" target="_blank" rel="noopener noreferrer" class="hover:text-gold transition flex items-center gap-1">
+            <i class="fa-brands fa-tiktok"></i> TikTok
+          </a>
+          <a href="#" class="hover:text-gold transition">Политика</a>
+        </div>
+      </footer>
+
+    </div>
+  </div>
+</body>
+</html>
